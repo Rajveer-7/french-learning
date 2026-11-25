@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cours 39 — Enrichir son réseau : studies, skills, career</title>
+<style>
+  :root { --bg:#faf9f7; --card:#fff; --line:#e6e3dc; --ink:#23201b; --muted:#6b675f; --accent:#4338ca; --accentbg:#eceafe; --green:#0f7a54; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif; line-height:1.5; }
+  .wrap { max-width:820px; margin:0 auto; padding:20px 16px 80px; }
+  h1 { font-size:26px; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 16px; font-size:14px; }
+  nav { display:flex; gap:8px; margin-bottom:18px; flex-wrap:wrap; }
+  nav a { text-decoration:none; font-size:14px; padding:8px 14px; border:1px solid var(--line); border-radius:999px; color:var(--ink); background:var(--card); }
+  nav a.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .bar { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:18px; }
+  .bar span { font-size:13px; color:var(--muted); }
+  .toggle { display:inline-flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; }
+  .toggle button { border:none; background:var(--card); padding:6px 14px; font-size:13px; cursor:pointer; color:var(--ink); }
+  .toggle button.on { background:var(--accent); color:#fff; }
+  h2 { font-size:18px; margin:24px 0 6px; padding-bottom:6px; border-bottom:2px solid var(--line); }
+  h3.sub2 { font-size:15px; margin:16px 0 6px; color:var(--accent); }
+  .lead { font-size:14px; color:var(--muted); margin:0 0 10px; }
+  .row { display:flex; align-items:center; gap:12px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin:8px 0; }
+  .play { flex:0 0 auto; width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--accentbg); color:var(--accent); font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+  .play:active { transform:scale(.94); }
+  .txt { flex:1 1 auto; min-width:0; }
+  .fr { font-size:17px; font-weight:600; cursor:pointer; }
+  .fr:hover { color:var(--accent); }
+  .ph { font-size:13px; color:var(--green); font-style:italic; }
+  .en { font-size:13px; color:var(--muted); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:8px; margin:10px 0; }
+  .cell { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:8px 10px; cursor:pointer; }
+  .cell:hover { border-color:var(--accent); }
+  .cell .fr { font-size:14px; }
+  .cell .ph { font-size:11px; }
+  .note { background:#fff8e6; border:1px solid #f0e0a8; border-radius:10px; padding:10px 12px; font-size:13px; color:#6b5a1e; margin:12px 0; }
+  .example { background:#eefaf3; border:1px solid #bfe6cf; border-radius:10px; padding:10px 12px; font-size:13.5px; color:#155c37; margin:10px 0; }
+  .warn { background:#fdeceb; border:1px solid #f2c4c1; border-radius:10px; padding:10px 12px; font-size:13.5px; color:#8d2a25; margin:12px 0; }
+  .source { background:#f4f2ee; border:1px solid #d8d2c6; border-left:4px solid var(--muted); border-radius:10px; padding:12px 14px; font-size:13.5px; color:#4a463e; margin:12px 0; }
+  .qa { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:8px 0; }
+  .qa .q { font-weight:600; cursor:pointer; }
+  .qa .q:hover { color:var(--accent); }
+  .qa .qen { font-size:12px; color:var(--muted); margin-bottom:8px; }
+  .conjt { width:100%; border-collapse:collapse; margin:10px 0; font-size:14px; }
+  .conjt th, .conjt td { border:1px solid var(--line); padding:8px 10px; text-align:left; }
+  .conjt th { background:var(--accentbg); color:var(--accent); }
+  .riddle { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:8px 0; }
+  .riddle .prompt { font-size:15px; margin-bottom:8px; font-weight:600; }
+  .riddle .btns { display:flex; gap:8px; flex-wrap:wrap; }
+  .riddle .btns button { border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:8px; padding:7px 14px; font-size:14px; cursor:pointer; }
+  .riddle .btns button:hover { border-color:var(--accent); }
+  .riddle .fb { font-size:13px; margin-top:8px; }
+  .riddle .fb.ok { color:#155c37; } .riddle .fb.bad { color:#a33; }
+  .fillrow { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:8px 0; }
+  .fillrow .sent { font-size:15px; margin-bottom:8px; }
+  .fillrow input { border:1px solid var(--line); border-radius:8px; padding:6px 10px; font-size:14px; width:200px; }
+  .fillrow button { border:1px solid var(--accent); background:var(--accent); color:#fff; border-radius:8px; padding:6px 12px; font-size:13px; cursor:pointer; margin-left:8px; }
+  .fillrow .fb { font-size:13px; margin-top:8px; }
+  .fillrow .fb.ok { color:#155c37; } .fillrow .fb.bad { color:#a33; }
+  .quizbox { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:14px 0; }
+  .quizbtn { border:1px solid var(--accent); background:var(--accent); color:#fff; border-radius:999px; padding:9px 16px; font-size:14px; cursor:pointer; }
+  .quizarea { margin-top:12px; }
+  .quizprog { font-size:12px; color:var(--muted); margin-bottom:8px; }
+  .quizfr { font-size:17px; font-weight:600; margin-bottom:10px; }
+  .quizopt { display:block; width:100%; text-align:left; border:1px solid var(--line); background:#fff; border-radius:10px; padding:9px 12px; margin:6px 0; font-size:14px; cursor:pointer; }
+  .quizopt:hover { border-color:var(--accent); }
+  .quizopt.correct { background:#eefaf3; border-color:var(--green); color:#155c37; }
+  .quizopt.wrong { background:#fdeceb; border-color:#d9534f; color:#a33; }
+  .quizresult { font-size:15px; font-weight:600; margin:10px 0; }
+  .quizretry { border:1px solid var(--line); background:#fff; border-radius:999px; padding:7px 14px; font-size:13px; cursor:pointer; }
+  .pending { background:#f4f2ee; border:1px dashed #c9c4b8; border-radius:10px; padding:10px 12px; font-size:13px; color:var(--muted); margin:12px 0; }
+  .reading { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:10px 0; }
+  .reading p { margin:0 0 10px; }
+.figure{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 12px 10px;margin:16px 0;overflow-x:auto}
+.figure svg{display:block;width:100%;height:auto;max-width:760px;margin:0 auto}
+.figure .cap{font-size:12.5px;color:var(--muted);text-align:center;margin-top:8px}
+svg text{font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+</style>
+<style id="why-style">
+  .whybox { background:linear-gradient(180deg,#f3f1ff 0%,#eceafe 100%); border:1px solid #cfc9f5; border-left:5px solid #4338ca;
+            border-radius:12px; padding:16px 18px; margin:22px 0; }
+  .whybox h4 { margin:0 0 8px; font-size:15.5px; color:#3a2fb0; }
+  .whybox h4 span { font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:#6b675f; display:block; margin-bottom:3px; font-weight:600; }
+  .whybox p { margin:0; font-size:13.5px; color:#2b2740; line-height:1.6; }
+  .whybox a.more { display:inline-block; margin-top:10px; font-size:12.5px; color:#4338ca; text-decoration:none; font-weight:600; }
+  .whybox a.more:hover { text-decoration:underline; }
+</style>
+<style id="mobile-fix">
+@media (max-width: 640px){
+  .wrap{ padding:12px 12px 70px; }
+  h1{ font-size:22px; line-height:1.25; }
+  h2{ font-size:19px; }
+  h3{ font-size:16px; }
+  /* nav becomes one swipeable row instead of a wall of chips */
+  nav{ flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch;
+       padding-bottom:6px; margin-bottom:14px; scrollbar-width:thin; }
+  nav a{ flex:0 0 auto; white-space:nowrap; font-size:12px; padding:6px 9px; }
+  /* tables scroll sideways instead of crushing */
+  table, .conjt{ display:block; width:100%; overflow-x:auto;
+                 -webkit-overflow-scrolling:touch; white-space:nowrap; font-size:13px; }
+  table td, table th, .conjt td, .conjt th{ white-space:normal; min-width:92px; }
+  /* reading blocks */
+  .note,.example,.warn,.source,.lead,.txtp{ font-size:14.5px; }
+  .grid{ grid-template-columns:1fr !important; }
+  /* bigger tap targets on the audio rows */
+  .row{ padding:10px 8px; }
+  .play{ min-width:38px; min-height:38px; }
+  .fr{ font-size:16px; }
+  .ph,.en{ font-size:13px; }
+  /* exercises */
+  .fillrow input{ width:100%; box-sizing:border-box; font-size:16px; padding:8px; }
+  .fillrow button,.riddle button{ padding:9px 12px; font-size:14px; margin-top:6px; }
+  .riddle .btns{ display:flex; flex-wrap:wrap; gap:6px; }
+  /* book page chapter tabs */
+  .parttabs{ flex-wrap:nowrap; overflow-x:auto; }
+  .parttabs button{ flex:0 0 auto; white-space:nowrap; }
+}
+
+nav.site{background:#fff;border-bottom:1px solid #e6e3dc;padding:9px 14px;display:flex;flex-wrap:wrap;gap:3px;font-family:system-ui,-apple-system,sans-serif;font-size:12.5px;position:sticky;top:0;z-index:40}
+nav.site a{color:#6b675f;text-decoration:none;padding:4px 9px;border-radius:6px;white-space:nowrap}
+nav.site a:hover{background:#eceafe;color:#4338ca}
+nav.site a.navhome{color:#4338ca;font-weight:600}
+nav.site a.navdim{color:#b9b4ab;margin-left:auto}
+</style>
+<style>
+nav.site .ng{font-family:system-ui,sans-serif;font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:#a8a49b;font-weight:700;padding:3px 4px 3px 10px;align-self:center;white-space:nowrap}
+nav.site .ng:first-child{padding-left:0}
+nav.site{align-items:center}
+@media (max-width:640px){nav.site .ng{width:100%;padding:5px 0 1px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Cours 39 — Enrichir son réseau</h1>
+  <p class="sub">Talking about your studies, skills and career · asking for and giving advice · placing events in time · the letter of introduction. Explained in English, from zero.</p>
+
+  <nav class="site">
+  <span class="ng">APPRENDRE · learn</span>
+  <a href="French_Cours_Complet.html"><b>Le livre</b></a>
+  <a href="French_Comprehension_Orale.html">Écoute</a>
+  <a href="French_Cours_Index.html">Mes cours</a>
+  <span class="ng">CHERCHER · look up</span>
+  <a href="French_Conjugueur.html">Conjugueur</a>
+  <a href="French_Lexique.html">Lexique</a>
+  <a href="French_Cartes.html">Cartes</a>
+  <a href="French_Metiers.html">Métiers</a>
+  <span class="ng">ORGANISER · plan</span>
+  <a href="French_Parcours.html" class="navhome">★ Le parcours</a>
+  <a href="French_Comment_Etudier.html">Méthode</a>
+  <a href="French_Plan_10_Mois.html">Plan</a>
+  <a href="French_TCF_Guide.html">TCF</a>
+  <a href="French_Programme.html">Le programme</a>
+  <a href="French_Ressources.html">Ressources</a>
+  <a href="French_Archives.html" class="navdim">Archives</a>
+</nav>
+
+  <div class="bar">
+    <span>Speed:</span>
+    <span class="toggle"><button id="n" class="on">Normal</button><button id="s">Slow</button></span>
+    <span id="voicewarn"></span>
+  </div>
+
+  <div id="content"></div>
+</div>
+<script>
+
+
+
+let rate = 1, frVoice = null;
+function pickVoice(){
+  const v = speechSynthesis.getVoices();
+  frVoice = v.find(x=>/fr[-_]FR/i.test(x.lang)) || v.find(x=>/^fr/i.test(x.lang)) || null;
+  const s = document.getElementById('voiceStatus');
+  if (frVoice) s.textContent = "\u{1F50A} " + frVoice.name;
+  else if (v.length) s.textContent = "⚠ no French voice — see Cours 1 page";
+}
+speechSynthesis.onvoiceschanged = pickVoice; pickVoice();
+function utter(text){
+  const u = new SpeechSynthesisUtterance(String(text).replace(/\s+([!?])/g,'$1').replace(/___/g,''));
+  u.lang='fr-FR'; if(frVoice) u.voice=frVoice; u.rate=(r||rate); return u;
+}
+function speak(text, r){ speechSynthesis.cancel(); speechSynthesis.speak(utter(text)); }
+
+function makeRow(fr, ph, en){
+  const row=document.createElement('div'); row.className='row';
+  const btn=document.createElement('button'); btn.className='play'; btn.textContent='▶';
+  const txt=document.createElement('div'); txt.className='txt';
+  txt.innerHTML='<div class="fr"></div>'+(ph?'<div class="ph"></div>':'')+(en?'<div class="en"></div>':'');
+  txt.querySelector('.fr').textContent=fr;
+  if(ph) txt.querySelector('.ph').textContent=ph;
+  if(en) txt.querySelector('.en').textContent=en;
+  btn.onclick=()=>speak(fr); txt.querySelector('.fr').onclick=()=>speak(fr);
+  row.appendChild(btn); row.appendChild(txt);
+  return row;
+}
+
+const content = document.getElementById('content');
+const GLOBAL_VOCAB = [];
+/* ===== helpers for this page ===== */
+function h2(t){ const e=document.createElement('h2'); e.textContent=t; content.appendChild(e); }
+function h3(t){ const e=document.createElement('h3'); e.className='sub2'; e.textContent=t; content.appendChild(e); }
+function lead(t){ const e=document.createElement('p'); e.className='lead'; e.innerHTML=t; content.appendChild(e); }
+function note(t){ const e=document.createElement('div'); e.className='note'; e.innerHTML=t; content.appendChild(e); }
+function ex(t){ const e=document.createElement('div'); e.className='example'; e.innerHTML=t; content.appendChild(e); }
+function warn(t){ const e=document.createElement('div'); e.className='warn'; e.innerHTML=t; content.appendChild(e); }
+function src(t){ const e=document.createElement('div'); e.className='source'; e.innerHTML=t; content.appendChild(e); }
+function rows(list){ list.forEach(([fr,ph,en])=>{ content.appendChild(makeRow(fr,ph,en)); GLOBAL_VOCAB.push({fr:fr,en:en}); }); }
+function grid(list){
+  const g=document.createElement('div'); g.className='grid';
+  list.forEach(([fr,ph])=>{
+    const c=document.createElement('div'); c.className='cell';
+    c.innerHTML='<div class="fr"></div><div class="ph"></div>';
+    c.querySelector('.fr').innerHTML=fr; c.querySelector('.ph').innerHTML=ph;
+    const plain=String(fr).replace(/<[^>]*>/g,'').replace(/\s*—.*$/,'').trim();
+    c.onclick=()=>speak(plain); g.appendChild(c);
+  });
+  content.appendChild(g);
+}
+function table(head, body){
+  const t=document.createElement('table'); t.className='conjt';
+  let html='<tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr>';
+  body.forEach(r=>{ html+='<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>'; });
+  t.innerHTML=html; content.appendChild(t);
+}
+function fill(items){
+  items.forEach(it=>{
+    const d=document.createElement('div'); d.className='fillrow';
+    const s=document.createElement('div'); s.className='sent'; s.innerHTML=it.s;
+    const inp=document.createElement('input'); inp.placeholder='...';
+    const btn=document.createElement('button'); btn.textContent='Check';
+    const fb=document.createElement('div'); fb.className='fb';
+    function check(){
+      const v=inp.value.trim().toLowerCase().replace(/\s+/g,' ').replace(/[.?!]$/,'');
+      const ok=it.a.some(a=>a.toLowerCase()===v);
+      if(ok){ fb.className='fb ok'; fb.innerHTML='✓ '+it.a[0]+' — '+it.why; speak(it.a[0]); }
+      else { fb.className='fb bad'; fb.innerHTML='✗ Answer: <b>'+it.a[0]+'</b> — '+it.why; }
+    }
+    btn.onclick=check;
+    inp.addEventListener('keydown',e=>{ if(e.key==='Enter') check(); });
+    d.appendChild(s);
+    const line=document.createElement('div'); line.appendChild(inp); line.appendChild(btn);
+    d.appendChild(line);
+    if(it.en){ const t=document.createElement('div'); t.className='en'; t.style.marginTop='6px'; t.textContent=it.en; d.appendChild(t); }
+    d.appendChild(fb);
+    content.appendChild(d);
+  });
+}
+function mcq(items){
+  items.forEach(it=>{
+    const d=document.createElement('div'); d.className='riddle';
+    const p=document.createElement('div'); p.className='prompt'; p.innerHTML=it.q;
+    const b=document.createElement('div'); b.className='btns';
+    const fb=document.createElement('div'); fb.className='fb';
+    it.opts.forEach((o,i)=>{
+      const btn=document.createElement('button'); btn.textContent=o;
+      btn.onclick=()=>{
+        if(i===it.a){ fb.className='fb ok'; fb.innerHTML='✓ '+o+' — '+it.why; speak(o); }
+        else { fb.className='fb bad'; fb.innerHTML='✗ The answer is <b>'+it.opts[it.a]+'</b> — '+it.why; }
+      };
+      b.appendChild(btn);
+    });
+    d.appendChild(p); d.appendChild(b); d.appendChild(fb);
+    content.appendChild(d);
+  });
+}
+
+
+/* ===== 1 ===== */
+function fillx(list){ fill(list.map(x=>({s:x[0], a:[x[1]], en:x[2]||'', why:x[3]||('Réponse : <b>'+x[1]+'</b>')}))); }
+function mcqx(list){ mcq(list.map(x=>({q:x[0], opts:x[1], a:x[2], why:x[3]||''}))); }
+
+function read(paras){
+  const d=document.createElement('div'); d.className='reading';
+  paras.forEach(t=>{
+    const el=document.createElement('p'); el.innerHTML=t; el.style.cursor='pointer';
+    const plain=String(t).replace(/<[^>]*>/g,'');
+    el.onclick=()=>speak(plain);
+    d.appendChild(el);
+  });
+  content.appendChild(d);
+}
+
+function dict(items){
+  items.forEach((it,n)=>{
+    const d=document.createElement('div'); d.className='fillrow';
+    const top=document.createElement('div'); top.className='sent';
+    top.innerHTML='<b>'+(n+1)+'.</b> Écoutez, puis écrivez ce que vous entendez. <i>(Listen, then write what you hear.)</i>';
+    const bar=document.createElement('div'); bar.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0';
+    const pb=document.createElement('button'); pb.textContent='▶ Écouter'; pb.onclick=()=>speak(it.fr);
+    const sb=document.createElement('button'); sb.textContent='▶ Lentement'; sb.onclick=()=>speak(it.fr,0.55);
+    const inp=document.createElement('input'); inp.placeholder='Écrivez ici…'; inp.style.flex='1';
+    const cb=document.createElement('button'); cb.textContent='Vérifier';
+    const fb=document.createElement('div'); fb.className='fb';
+    function norm(s){ return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim(); }
+    cb.onclick=()=>{
+      if(norm(inp.value)===norm(it.fr)){ fb.className='fb ok'; fb.innerHTML='✓ <b>'+it.fr+'</b><br>'+(it.en||'')+(it.why?'<br><i>'+it.why+'</i>':''); }
+      else { fb.className='fb bad'; fb.innerHTML='✗ Réponse : <b>'+it.fr+'</b><br>'+(it.en||'')+(it.why?'<br><i>'+it.why+'</i>':''); }
+    };
+    inp.addEventListener('keydown',e=>{ if(e.key==='Enter') cb.onclick(); });
+    bar.appendChild(pb); bar.appendChild(sb); bar.appendChild(inp); bar.appendChild(cb);
+    d.appendChild(top); d.appendChild(bar); d.appendChild(fb);
+    content.appendChild(d);
+  });
+}
+
+
+
+function svg(x,cap){ const d=document.createElement('div'); d.className='figure'; d.innerHTML=x+(cap?('<div class="cap">'+cap+'</div>'):''); content.appendChild(d); }
+
+h2('What this unit is about');
+lead("Unité 2 of Saison A2 is called <b>Enrichir son réseau</b> — “growing your network”. Underneath the theme it teaches four practical skills, and all four are things the TCF asks you to do:");
+ex("<b>1 · Talk about your own path</b> — studies, jobs, what you’re good at. <i>(Parler de son parcours)</i><br><b>2 · Ask for and give advice</b> — politely, with <i>vous pourriez, vous devriez</i>. <i>(Demander et donner des conseils)</i><br><b>3 · Place events on a timeline</b> — <i>en 2019, pendant deux ans, il y a quatre ans, depuis 2022, dans trois mois</i>.<br><b>4 · Write a formal letter</b> introducing yourself. <i>(La lettre de présentation)</i>");
+note("<b>Why this unit matters for you specifically.</b> TCF speaking task 1 is literally “introduce yourself and talk about your background”, and writing task 2 is often a letter or message. This is the unit where your own life — IT, Brampton, the move to Canada — becomes exam material. Every model below uses your details so you can reuse them.");
+note("<b>What this page leaves out.</b> I’ve used the unit’s vocabulary lists and exercise topics, but I haven’t copied the book’s reading texts or audio transcripts — every explanation and example here is written fresh. The book pages and audio tracks 15–16 are what to practise listening with.");
+
+h2('PART 1 · The vocabulary, sorted');
+h3('Les réseaux — your network');
+table(['French','English','Note'],[
+ ['<b>un réseau</b>','a network','plural <i>des réseaux</i> — <i>-eau</i> takes an x'],
+ ['<b>enrichir son réseau</b>','to grow your network','<i>enrichir</i> = to enrich, regular -ir'],
+ ['<b>un(e) collègue</b>','a colleague','same word both genders'],
+ ['<b>un copain / une copine</b>','a friend, a mate','informal — also boyfriend/girlfriend'],
+ ['<b>entrer en relation avec qqn</b>','to make contact with someone','formal'],
+ ['<b>perdre qqn de vue</b>','to lose touch with someone','<i>je l\'ai perdu de vue</i>'],
+ ['<b>reprendre contact avec qqn</b>','to get back in touch','<i>reprendre</i> conjugates like <i>prendre</i>'],
+ ['<b>partager qqch avec qqn</b>','to share something with someone','<i>nous partageons</i> — -ger verb, keeps the e'],
+ ['<b>une ancienne connaissance</b>','an old acquaintance','<i>ancien</i> before the noun = former'],
+ ['<b>les anciens élèves / étudiants</b>','alumni','literally “the former students”']
+]);
+h3('Les études — studies');
+table(['French','English','Note'],[
+ ['<b>faire des études de…</b>','to study (a subject)','<i>j\'ai fait des études d\'informatique</i>'],
+ ['<b>le lycée</b>','secondary school (15–18)','<b>not</b> a university — false friend with “lyceum”'],
+ ['<b>le bac</b>','the school-leaving exam','short for <i>baccalauréat</i>'],
+ ['<b>une université / une fac</b>','a university','<i>la fac</i> is informal'],
+ ['<b>une grande école</b>','an elite French higher-education school','no direct equivalent'],
+ ['<b>un diplôme</b>','a qualification, a degree','<i>diplômé(e)</i> = graduated'],
+ ['<b>une licence / un master</b>','a bachelor\'s / a master\'s','<i>licence</i> is a false friend — not a licence'],
+ ['<b>un stage</b>','an internship','<i>faire un stage</i>; <i>un(e) stagiaire</i> = intern'],
+ ['<b>passer un examen</b>','to <u>sit</u> an exam','false friend! not “to pass”'],
+ ['<b>réussir / obtenir un examen</b>','to <u>pass</u> an exam','<i>j\'ai réussi mon examen</i>'],
+ ['<b>rater un examen</b>','to fail an exam','informal; formal = <i>échouer à</i>']
+]);
+warn("<b>The false friend that costs marks:</b> <i>passer un examen</i> means to <u>take / sit</u> it, not to pass it. <i>J’ai passé le TCF</i> = I sat the TCF (result unknown). <i>J’ai réussi le TCF</i> = I passed it.");
+h3('Les compétences — skills');
+table(['French','English','How to use it'],[
+ ['<b>une compétence</b>','a skill','<i>des compétences en informatique</i> — skills <u>in</u> = <b>en</b>'],
+ ['<b>un atout</b>','an asset, a strength','<i>Mon anglais est un atout.</i> Final t silent.'],
+ ['<b>une qualité / un défaut</b>','a strength / a weakness','of character'],
+ ['<b>le savoir-faire</b>','know-how','invariable, masculine'],
+ ['<b>je sais + infinitif</b>','I know how to','<i>Je sais gérer un réseau.</i>'],
+ ['<b>je connais + nom</b>','I know / am familiar with','<i>Je connais bien Linux.</i>'],
+ ['<b>je maîtrise + nom</b>','I have a strong command of','<i>Je maîtrise l\'anglais et le hindi.</i>'],
+ ['<b>je suis capable de + infinitif</b>','I\'m able to','<i>Je suis capable de travailler sous pression.</i>'],
+ ['<b>j\'ai de l\'expérience en / dans</b>','I have experience in','<i>dans le domaine de la sécurité</i>']
+]);
+note("<b>sais / connais / maîtrise</b> — three different “knows”. <b>savoir</b> + an <u>action</u> (a skill you can perform). <b>connaître</b> + a <u>thing or field</u> you’re familiar with. <b>maîtriser</b> + a thing you’ve <u>mastered</u> — the strongest, and the one that sounds best in a job context.");
+h3('Le travail — work');
+table(['French','English','Note'],[
+ ['<b>un emploi / un poste</b>','a job / a position','<i>poste</i> is masculine here (<i>la poste</i> = the post office)'],
+ ['<b>un métier</b>','a trade, a profession','what you <u>are</u>; <i>emploi</i> is what you <u>have</u>'],
+ ['<b>une candidature</b>','an application','<i>poser sa candidature</i> = to apply'],
+ ['<b>un CV</b>','a CV, a résumé','said “say-VAY”'],
+ ['<b>un entretien (d\'embauche)</b>','a job interview','<b>not</b> <i>interview</i> — that\'s for journalists'],
+ ['<b>embaucher qqn</b>','to hire someone','opposite: <i>licencier</i> = to make redundant'],
+ ['<b>dans le domaine de…</b>','in the field of…','<i>dans le domaine de l\'informatique</i>'],
+ ['<b>travailler comme + métier</b>','to work as a…','no article: <i>je travaille comme administrateur</i>'],
+ ['<b>évoluer</b>','to progress (in a career)','<i>j\'aimerais évoluer vers la cybersécurité</i>'],
+ ['<b>un(e) informaticien(ne)</b>','an IT professional','<i>l\'informatique</i> = IT, computing']
+]);
+
+h2('PART 2 · Talking about your path (parler de son parcours)');
+lead("These are the frames from the unit’s mind map. Each one is a slot to drop your own details into. Notice how many of them are <b>verb + de + infinitive</b> — Chapitre 35 in action.");
+table(['Frame','English','Grammar it uses'],[
+ ['<b>Pendant mes études, j\'ai…</b>','During my studies, I…','pendant + noun · passé composé'],
+ ['<b>Après mon bac / mon diplôme, j\'ai décidé de…</b>','After my…, I decided to…','décider <b>de</b> + inf'],
+ ['<b>J\'ai eu la possibilité de…</b>','I had the chance to…','noun + <b>de</b> + inf'],
+ ['<b>Grâce à cette expérience, j\'ai…</b>','Thanks to this experience, I…','grâce à = positive cause'],
+ ['<b>Ça m\'a permis de…</b>','It allowed me to…','permettre <b>à</b> qqn <b>de</b> → <i>m\'</i> is indirect'],
+ ['<b>Si je suis devenu(e)…, c\'est parce que…</b>','The reason I became… is that…','<i>si</i> here = “if it’s true that”, not a condition'],
+ ['<b>Je suis…, ça consiste à…</b>','I\'m a…, it involves…','consister <b>à</b> + inf'],
+ ['<b>Depuis…, je travaille comme…</b>','For / since…, I\'ve worked as…','depuis + <b>present</b>']
+]);
+warn("<b>A translation to correct in your notes:</b> <i>Si je suis devenu informaticien, c’est parce que…</i> doesn’t mean “<u>If</u> I became…”. This <i>si</i> introduces a fact, not a condition: <b>“The reason I became an IT professional is that…”</b>. Very useful in speaking task 1.");
+
+h3('Your own path — a model you can say out loud');
+lead("Built from your details. Swap anything that isn’t accurate — the structures stay the same.");
+rows([
+ ['Je m’appelle Rajveer et j’habite à Brampton, en Ontario.','zheu ma-pel Raj-VEER ay zha-beet a Bramp-TON an on-ta-ree-YO','My name is Rajveer and I live in Brampton, Ontario.'],
+ ['Je suis d’origine indienne.','zheu swee do-ree-zheen an-DYEN','I’m of Indian origin.'],
+ ['J’ai fait des études d’informatique.','zhay fay day-zay-tüd dan-for-ma-TEEK','I studied computer science.'],
+ ['Pendant mes études, j’ai fait un stage dans une entreprise.','pan-dan may-zay-TÜD zhay fay an stahzh dan-zün an-treu-PREEZ','During my studies, I did an internship at a company.'],
+ ['Ce stage m’a permis de découvrir le métier.','seu stahzh ma pair-mee deu day-koo-vreer leu may-TYAY','That internship let me discover the profession.'],
+ ['Après mon diplôme, j’ai décidé de travailler dans l’informatique.','a-pray mon dee-PLOM zhay day-see-day deu tra-va-yay dan lan-for-ma-TEEK','After my degree, I decided to work in IT.'],
+ ['Aujourd’hui, je suis administrateur système à Toronto.','oh-zhoor-DWEE zheu swee-zad-mee-nee-stra-teur sees-TEM a to-ron-TO','Today I’m a systems administrator in Toronto.'],
+ ['Ça consiste à gérer les serveurs et à résoudre les problèmes techniques.','sa kon-seest a zhay-ray lay sair-VEUR ay a ray-zoo-dreu lay pro-blem tek-NEEK','It involves managing servers and solving technical problems.'],
+ ['Je maîtrise plusieurs outils et je sais travailler en équipe.','zheu may-treez plü-zyeur-zoo-TEE ay zheu say tra-va-yay an-nay-KEEP','I’m skilled with several tools and I know how to work in a team.'],
+ ['Mon anglais est un atout dans mon travail.','mon-nan-GLAY ay-tan-na-TOO dan mon tra-VYE','My English is an asset in my work.'],
+ ['J’apprends le français depuis huit mois.','zha-pran leu fran-say deu-pwee wee MWA','I’ve been learning French for eight months.'],
+ ['Dans un an, j’aimerais passer le TCF Canada.','dan-zan-NAN zhem-ray pa-say leu tay-say-ef ka-na-DA','In a year I’d like to sit the TCF Canada.'],
+ ['Si j’apprends le français, c’est parce que je veux obtenir la résidence permanente.','see zha-pran leu fran-SAY say par-skeu zheu veu op-teu-neer la ray-zee-danss pair-ma-NANT','The reason I’m learning French is that I want to get permanent residence.']
+]);
+note("Every line uses a structure from this unit or Chapitre 35: <i>décider <b>de</b></i>, <i>permettre <b>de</b></i>, <i>consister <b>à</b></i>, <i>savoir</i> + inf, <i>depuis</i> + present, <i>dans</i> + future time. That density is what an examiner reads as A2+.");
+
+h2('PART 3 · Asking for and giving advice');
+h3('Step 1 — the five ways to give advice, from strongest to softest');
+table(['Form','Strength','Example','English'],[
+ ['<b>imperative</b>','direct','<i>Inscrivez-vous sur LinkedIn.</i>','Sign up on LinkedIn.'],
+ ['<b>vous devez</b> + inf','obligation','<i>Vous devez mettre à jour votre CV.</i>','You must update your CV.'],
+ ['<b>il faut</b> + inf','general necessity','<i>Il faut réseauter.</i>','You need to network.'],
+ ['<b>vous pouvez</b> + inf','possibility','<i>Vous pouvez commencer par un stage.</i>','You can start with an internship.'],
+ ['<b>vous devriez</b> + inf','recommendation','<i>Vous devriez reprendre contact avec lui.</i>','You should get back in touch with him.'],
+ ['<b>vous pourriez</b> + inf','gentle suggestion','<i>Vous pourriez suivre une formation.</i>','You could take a course.']
+]);
+ex("<b>The two verbs that appear twice.</b> The unit’s exercise asks which verbs appear in two forms. The answer is <b>devoir</b> and <b>pouvoir</b>, each in the present and the conditional:<br><br>· <i>vous <b>devez</b></i> (you must) → <i>vous <b>devriez</b></i> (you should)<br>· <i>vous <b>pouvez</b></i> (you can) → <i>vous <b>pourriez</b></i> (you could)<br><br>The conditional is softer — exactly as in English, where “could” and “should” are gentler than “can” and “must”. Chapitre 27 explains how it’s built.");
+h3('Step 2 — advice with a pronoun in the imperative');
+table(['','Positive','Negative'],[
+ ['me','<i>Appelez-<b>moi</b>.</i> — Call me.','<i>Ne <b>m\'</b>appelez pas.</i>'],
+ ['him/her (COD)','<i>Contactez-<b>le</b>.</i> — Contact him.','<i>Ne <b>le</b> contactez pas.</i>'],
+ ['to him/her (COI)','<i>Écrivez-<b>lui</b>.</i> — Write to her.','<i>Ne <b>lui</b> écrivez pas.</i>'],
+ ['her (COD)','<i>Laissez-<b>la</b> réfléchir.</i> — Let her think.','<i>Ne <b>la</b> laissez pas attendre.</i>']
+]);
+note("Positive: pronoun <b>after</b>, hyphen, <i>me</i> → <b>moi</b>. Negative: pronoun back <b>in front</b>, no hyphen. Chapitre 18 and Chapitre 20 §3.5.");
+h3('Step 3 — asking for advice');
+rows([
+ ['Qu’est-ce que vous me conseillez ?','kes-keu voo meu kon-say-YAY','What do you advise me to do?'],
+ ['Qu’est-ce que vous pourriez me conseiller ?','kes-keu voo poo-ryay meu kon-say-YAY','What could you advise me?'],
+ ['Quelles compétences sont nécessaires pour être développeur ?','kel kom-pay-tanss son nay-say-sair poor ay-treu dayv-lo-PEUR','What skills do you need to be a developer?'],
+ ['J’aimerais bien avoir ton avis sur mon CV.','zhem-ray byan a-vwar ton-na-VEE sür mon say-VAY','I’d really like your opinion on my CV.'],
+ ['Tu pourrais m’éclairer sur ce métier ?','tü poo-ray may-klay-ray sür seu may-TYAY','Could you tell me more about this job?']
+]);
+
+h2('PART 4 · Putting a career on a timeline');
+lead("The unit’s listening exercise asks you to place someone’s career on a <i>frise</i> — a timeline. That needs six time markers, and each one answers a different question. Here’s a career of my own invention to show all six at once.");
+svg('<svg viewBox="0 0 700 210" xmlns="http://www.w3.org/2000/svg"><line x1="30" y1="90" x2="670" y2="90" stroke="#23201b" stroke-width="2"/><polygon points="670,84 682,90 670,96" fill="#23201b"/><circle cx="70" cy="90" r="6" fill="#4338ca"/><text x="70" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#4338ca">en 2016</text><text x="70" y="118" text-anchor="middle" font-size="11" fill="#23201b">diplôme</text><rect x="110" y="83" width="150" height="14" rx="7" fill="#c7f0dc" stroke="#0f7a54"/><text x="185" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#0f7a54">pendant 3 ans</text><text x="185" y="118" text-anchor="middle" font-size="11" fill="#23201b">1er emploi (fini)</text><circle cx="330" cy="90" r="6" fill="#b91c1c"/><text x="330" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">il y a 4 ans</text><text x="330" y="118" text-anchor="middle" font-size="11" fill="#23201b">arrivée au Canada</text><rect x="330" y="140" width="240" height="14" rx="7" fill="#fff2e6" stroke="#c2410c"/><text x="450" y="176" text-anchor="middle" font-size="12" font-weight="700" fill="#c2410c">depuis 4 ans → maintenant</text><text x="450" y="194" text-anchor="middle" font-size="11" fill="#23201b">poste actuel (présent !)</text><line x1="570" y1="40" x2="570" y2="160" stroke="#6b675f" stroke-dasharray="4 3"/><text x="570" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#6b675f">AUJOURD’HUI</text><circle cx="640" cy="90" r="6" fill="#6b5a1e"/><text x="640" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#6b5a1e">dans 3 mois</text><text x="640" y="118" text-anchor="middle" font-size="11" fill="#23201b">promotion</text></svg>', "Points (en, il y a) mark a moment. Bars (pendant, depuis) mark a duration. Only depuis reaches into the present.");
+table(['Marker','Question it answers','Tense','Example'],[
+ ['<b>en</b> + year / month','when?','passé composé','<i>J\'ai eu mon diplôme <b>en</b> 2016.</i>'],
+ ['<b>pendant</b> + duration','for how long? (finished)','passé composé','<i>J\'ai travaillé là-bas <b>pendant</b> trois ans.</i>'],
+ ['<b>il y a</b> + duration','how long ago?','passé composé','<i>Je suis arrivé au Canada <b>il y a</b> quatre ans.</i>'],
+ ['<b>depuis</b> + date','since when? (still true)','<b>présent</b>','<i>J\'habite à Brampton <b>depuis</b> 2022.</i>'],
+ ['<b>depuis</b> + duration','for how long? (still true)','<b>présent</b>','<i>Je suis administrateur <b>depuis</b> quatre ans.</i>'],
+ ['<b>dans</b> + duration','how long from now?','futur proche / futur','<i><b>Dans</b> trois mois, je vais être chef d\'équipe.</i>']
+]);
+warn("<b>Look at the two rows with depuis.</b> The verb is in the <b>present</b>, even though English says “I <u>have</u> lived”, “I <u>have been</u> an administrator”. That’s because it’s still true now. <s>J’ai habité à Brampton depuis 2022</s> is the single commonest English-speaker error in French. Chapitre 31 has the full treatment.");
+note("<b>The listening exercise (activity 5c) asks whether you hear a pause between words.</b> In connected French you almost never do — the words run together through liaison and linking: <i>nous_avons_invité</i> is one stream of sound, “noo-za-von-zan-vee-TAY”. If you’re listening for word boundaries, you’ll miss the sentence. Listen for the stressed final syllable of each phrase instead.");
+
+h2('PART 5 · The letter of introduction');
+lead("The unit ends with a formal letter — <i>une lettre de présentation</i>, introducing yourself to a company or service. The layout is fixed and examiners check it. Learn the skeleton once and reuse it for every formal letter, including TCF writing task 2.");
+h3('The layout, top to bottom');
+table(['Part','What goes there','Example'],[
+ ['<b>1 · Sender</b> (top left)','your name, address, phone, email','Rajveer Singh<br>12 rue Main, Brampton ON'],
+ ['<b>2 · Place and date</b> (top right)','<i>Ville, le</i> + date — no capital on the month','<i>Brampton, le 25 novembre 2026</i>'],
+ ['<b>3 · Recipient</b> (right)','company name and address','<i>Service des ressources humaines</i>'],
+ ['<b>4 · Objet</b>','the subject line, one phrase','<i>Objet : Candidature au poste d’administrateur</i>'],
+ ['<b>5 · Greeting</b>','if you don’t know the name','<i>Madame, Monsieur,</i>'],
+ ['<b>6 · Body</b>','3 short paragraphs: why you write · who you are · what you ask','see below'],
+ ['<b>7 · Closing formula</b>','a fixed polite phrase','<i>Je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées.</i>'],
+ ['<b>8 · Signature</b>','your name','Rajveer Singh']
+]);
+warn("<b>The closing formula is the part learners get wrong.</b> French formal letters end with a full sentence, not just “Regards”. Learn one and use it always:<br><br>· <b>Formal:</b> <i>Je vous prie d’agréer, Madame, Monsieur, l’expression de mes salutations distinguées.</i><br>· <b>Simpler, still correct:</b> <i>Veuillez agréer, Madame, Monsieur, mes sincères salutations.</i><br>· <b>Email, less formal:</b> <i>Cordialement,</i> or <i>Bien cordialement,</i><br><br>Note that <i>Madame, Monsieur</i> is repeated inside the formula — exactly as in the greeting.");
+h3('The three paragraphs, and the structures that fill them');
+table(['Paragraph','Job','Frames to use'],[
+ ['<b>1 · Why I’m writing</b>','say where you found them and why you’re interested','<i>J’ai lu votre annonce sur…</i> · <i>Votre entreprise m’intéresse car je souhaite…</i>'],
+ ['<b>2 · Who I am</b>','qualities, studies, experience, skills','<i>Mes études m’ont permis de…</i> · <i>En tant qu’informaticien, je suis capable de…</i> · <i>Je sais…</i> · <i>J’ai développé…</i>'],
+ ['<b>3 · What I ask</b>','request a meeting or a reply','<i>Je reste à votre disposition pour un entretien.</i> · <i>Pourrions-nous nous rencontrer ?</i>']
+]);
+note("<b>Two structures doing heavy lifting here:</b><br><br>· <b>en tant que</b> + profession = “as a…” — <i>En tant qu’administrateur système, je…</i> No article after it.<br>· <b>Pourrions-nous… ?</b> — the conditional of <i>pouvoir</i> with inversion. It’s the politest way to request something in a letter. <i>Pourrions-nous fixer un rendez-vous ?</i> = Could we arrange a meeting?");
+h3('A model letter, built on your profile');
+ex("Rajveer Singh<br>Brampton (Ontario)<br>rajveer@exemple.com<br><br><div style='text-align:right'>Brampton, le 25 novembre 2026</div><br><b>Objet :</b> Candidature — poste d’administrateur système<br><br>Madame, Monsieur,<br><br>J’ai lu votre annonce sur votre site internet. Votre entreprise m’intéresse beaucoup car je souhaite évoluer dans le domaine de la cybersécurité.<br><br>Mes études d’informatique m’ont permis d’acquérir des compétences techniques solides. Depuis quatre ans, je travaille comme administrateur système à Toronto. En tant que membre d’une équipe technique, je suis capable de résoudre des problèmes rapidement et je sais travailler sous pression. Je maîtrise l’anglais et j’apprends le français depuis un an.<br><br>Je reste à votre disposition pour un entretien. Pourrions-nous nous rencontrer prochainement ?<br><br>Je vous prie d’agréer, Madame, Monsieur, l’expression de mes salutations distinguées.<br><br>Rajveer Singh");
+lead("<i>Translation: I read your advertisement on your website. Your company interests me a great deal because I wish to progress in the field of cybersecurity. My computer science studies allowed me to acquire solid technical skills. For four years I have been working as a systems administrator in Toronto. As a member of a technical team, I am able to solve problems quickly and I know how to work under pressure. I am fluent in English and I have been learning French for a year. I remain available for an interview. Could we meet soon? Yours faithfully, Rajveer Singh.</i>");
+note("<b>Lettre de présentation vs lettre de motivation.</b> A <i>lettre de présentation</i> introduces you in general — to a coaching service, a network, a school. A <i>lettre de motivation</i> is the cover letter for a <u>specific</u> job and argues why you fit it. Same layout; the motivation letter’s paragraph 2 is more targeted. The model above is really a motivation letter.");
+
+h2('PART 6 · ce que and ce qui — “what” in the middle of a sentence');
+lead("The unit’s guide has a step titled <i>Ce que vous recherchez</i> — “What you’re looking for”. <b>ce que</b> and <b>ce qui</b> are how French says “what” when it isn’t a question.");
+table(['Form','Followed by','Example','English'],[
+ ['<b>ce que</b>','a subject + verb','<i>Dis-moi <b>ce que</b> tu cherches.</i>','Tell me what you are looking for.'],
+ ['<b>ce qui</b>','a verb directly','<i><b>Ce qui</b> m’intéresse, c’est la sécurité.</i>','What interests me is security.'],
+ ['<b>ce dont</b>','after a <i>de</i> verb','<i>C’est <b>ce dont</b> j’ai besoin.</i>','That’s what I need.'],
+ ['<b>qu’est-ce que</b>','— a direct question','<i><b>Qu’est-ce que</b> tu cherches ?</i>','What are you looking for?']
+]);
+ex("<b>Same test as qui / que in Chapitre 25 — look at the next word.</b><br><br><i>Je sais ce <b>que</b> <u>tu</u> veux.</i> — a subject follows → <b>que</b><br><i>Je sais ce <b>qui</b> <u>se passe</u>.</i> — a verb follows → <b>qui</b><br><br>And the question → statement switch: <i>Qu’est-ce que tu veux ?</i> becomes <i>Je ne sais pas <b>ce que</b> tu veux.</i> (Chapitre 32, reported questions.)");
+rows([
+ ['Je ne sais pas ce que je veux faire plus tard.','zheu neu say pa seu keu zheu veu fair plü TAR','I don’t know what I want to do later.'],
+ ['Ce qui me plaît, c’est le travail en équipe.','seu kee meu PLAY say leu tra-vye an-nay-KEEP','What I like is teamwork.'],
+ ['Explique-moi ce que tu fais dans la vie.','eks-pleek mwa seu keu tü fay dan la VEE','Explain to me what you do for a living.'],
+ ['Voilà ce dont je parlais.','vwa-la seu don zheu par-LAY','That’s what I was talking about.']
+]);
+
+h2('PART 7 · Corrections to your notes');
+lead("You’ve been collecting notes on this unit from several places. Most of it is right. These points are wrong or misleading, and worth fixing before they set:");
+warn("<b>1 · “le directeur qui m’a embauché” — written by a woman.</b> If the speaker is female (as in the unit’s listening), the written form needs agreement: <i>qui m’a embauch<b>ée</b></i>. <i>m'</i> is a direct object placed before <i>avoir</i>, so the participle agrees with it — Chapitre 20 §4. You can’t hear the difference, which is exactly why a transcript can’t show it.");
+warn("<b>2 · <i>Penser à faire</i> = “to think about doing”.</b> Not quite. <i>Penser à</i> + infinitive means <b>to remember to</b> (<i>pense à fermer la porte</i>). <i>Penser</i> + infinitive with no preposition means <b>to intend to</b> (<i>je pense partir lundi</i>).");
+warn("<b>3 · <i>Se souvenir de faire</i> = “to remember doing”.</b> It’s the other way round. <i>Se souvenir de faire</i> = remember <b>to</b> do. Remember <b>doing</b> needs the past infinitive: <i>je me souviens d'<b>avoir fait</b></i>.");
+warn("<b>4 · <i>Arrêter qqn de faire</i> — and the class example “Je l’arrête de fumer”.</b> You’ll hear this in casual speech, but standard French — and the TCF — says <b>empêcher qqn de faire</b> for stopping someone: <i>Je l’empêche de fumer.</i> <i>Arrêter <b>de</b> faire</i> with no person is perfectly correct: <i>il a arrêté de fumer</i>. (Also: <i>arrête</i> needs its accent.)");
+warn("<b>5 · <i>Si je suis devenu…</i> = “If I became…”.</b> Misleading. Here <i>si</i> introduces a fact: <b>“The reason I became… is that…”</b>.");
+note("<b>And one that’s right but worth knowing why:</b> <i>J’ai eu la possibilité <b>de</b></i>, <i>ça m’a permis <b>de</b></i>, <i>je suis capable <b>de</b></i>, <i>j’ai décidé <b>de</b></i> — every career frame in this unit takes <b>de</b>. That’s not a coincidence; <i>de</i> is the default slot (Chapitre 35).");
+
+h2('PART 8 · Practise');
+fillx([
+ ['Après mon diplôme, j’ai décidé ___ travailler dans l’informatique.','de','After my degree, I decided to work in IT.','<b>décider de</b> + infinitive.'],
+ ['Ce stage m’a permis ___ découvrir le métier.','de','This internship allowed me to discover the job.','<b>permettre à qqn de</b> — and <i>m\'</i> is the indirect person.'],
+ ['Je travaille comme développeur ___ trois ans. (still true)','depuis','I have been working as a developer for three years.','Still true → <b>depuis</b> + present.'],
+ ['Je suis arrivé au Canada ___ quatre ans. (ago)','il y a','I arrived in Canada four years ago.','A finished point in the past → <b>il y a</b>.'],
+ ['J’ai fait un stage ___ six mois. (finished)','pendant','I did an internship for six months.','A completed block → <b>pendant</b>.'],
+ ['___ trois mois, je vais changer de poste. (from now)','Dans','In three months I’m going to change jobs.','Future delay → <b>dans</b>.'],
+ ['Vous ___ suivre une formation. (could — gentle)','pourriez','You could take a course.','Conditional of <i>pouvoir</i> — the softest advice.'],
+ ['Vous ___ mettre à jour votre CV. (should)','devriez','You should update your CV.','Conditional of <i>devoir</i> = should.'],
+ ['Appelez-___ demain. (me)','moi','Call me tomorrow.','Positive imperative → pronoun after, <i>me</i> → <b>moi</b>.'],
+ ['Dis-moi ___ tu cherches. (what)','ce que','Tell me what you’re looking for.','A subject follows → <b>ce que</b>.'],
+ ['___ m’intéresse, c’est la sécurité. (what)','Ce qui','What interests me is security.','A verb follows → <b>ce qui</b>.'],
+ ['En tant ___ informaticien, je sais résoudre les problèmes.','qu’','As an IT professional, I know how to solve problems.','<b>en tant que</b>, elided before the vowel, no article.'],
+ ['J’ai ___ mon examen ! (passed it)','réussi','I passed my exam!','<b>réussir</b> = pass. <i>Passer</i> only means to sit it.'],
+ ['Le directeur m’a ___ . (hired me — Céline writing)','embauchée','The director hired me.','COD <i>m\'</i> = a woman, placed before <i>avoir</i> → agreement <b>-ée</b>.']
+]);
+mcqx([
+ ['“I sat the TCF yesterday” (result unknown):',['J’ai réussi le TCF hier','J’ai passé le TCF hier'],1,'<b>passer un examen</b> = to sit it. A false friend.'],
+ ['Strongest advice:',['Vous pourriez…','Vous devez…','Vous pouvez…'],1,'<b>devoir</b> in the present = obligation.'],
+ ['“For four years I have lived here”:',['J’ai habité ici depuis quatre ans','J’habite ici depuis quatre ans'],1,'<b>depuis</b> + present when still true.'],
+ ['Closing a formal French letter:',['Regards, Rajveer','Je vous prie d’agréer, Madame, Monsieur, mes salutations distinguées.'],1,'A full fixed formula, with <i>Madame, Monsieur</i> repeated.'],
+ ['“As an engineer”:',['Comme un ingénieur','En tant qu’ingénieur'],1,'<b>en tant que</b>, no article.']
+]);
+src('Cours 39 · Saison A2, Unité 2 « Enrichir son réseau » — the networking guide, the vocabulary mind map, the listening on page 47 (tracks 15–16), the letter of introduction, and the teacher’s verb + infinitive sheet. Vocabulary lists and exercise topics follow the unit; <b>every explanation, example sentence, model letter and exercise on this page is written here</b> — the book’s reading texts and audio transcripts are not reproduced. The verb + infinitive sheet has its own chapter: <b>Chapitre 35</b> in the book.');
+
+</script>
+</body>
+</html>
